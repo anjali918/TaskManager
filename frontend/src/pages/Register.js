@@ -1,13 +1,13 @@
 import React, { useState, useContext, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import AuthContext from '../context/auth/authContext';
+import { AuthContext } from '../context/auth/AuthState';
 
 const Register = () => {
   const authContext = useContext(AuthContext);
   const { register, error, clearErrors, isAuthenticated } = authContext;
 
   const [user, setUser] = useState({
-    name: '',
+    username: '',
     email: '',
     password: '',
     password2: ''
@@ -27,7 +27,7 @@ const Register = () => {
     // eslint-disable-next-line
   }, [error, isAuthenticated, navigate]);
 
-  const { name, email, password, password2 } = user;
+  const { username, email, password, password2 } = user;
 
   const onChange = e => setUser({ ...user, [e.target.name]: e.target.value });
 
@@ -35,11 +35,11 @@ const Register = () => {
     e.preventDefault();
     if (password !== password2) {
       alert('Passwords do not match');
-    } else if (name === '' || email === '' || password === '') {
+    } else if (username === '' || email === '' || password === '') {
       alert('Please fill in all fields');
     } else {
       register({
-        name,
+        username,
         email,
         password
       });
@@ -53,11 +53,11 @@ const Register = () => {
       </h1>
       <form onSubmit={onSubmit}>
         <div className="form-group">
-          <label htmlFor="name">Name</label>
+          <label htmlFor="username">Username</label>
           <input
             type="text"
-            name="name"
-            value={name}
+            name="username"
+            value={username}
             onChange={onChange}
             required
             className="form-control"

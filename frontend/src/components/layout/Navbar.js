@@ -1,10 +1,10 @@
 import React, { useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import AuthContext from '../../context/auth/authContext';
+import { AuthContext } from '../../context/auth/AuthState';
 
 const Navbar = () => {
   const authContext = useContext(AuthContext);
-  const { isAuthenticated, user, logout } = authContext;
+  const { isAuthenticated, logout } = authContext;
   const navigate = useNavigate();
 
   const onLogout = () => {

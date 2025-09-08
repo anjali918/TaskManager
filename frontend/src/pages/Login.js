@@ -1,6 +1,6 @@
 import React, { useState, useContext, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import AuthContext from '../context/auth/authContext';
+import { AuthContext } from '../context/auth/AuthState';
 
 const Login = () => {
   const authContext = useContext(AuthContext);
